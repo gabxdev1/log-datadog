@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: log-datadog
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+      service: log-datadog
+      env: dev
+  datadog:
+    metrics:
+      export:
+        api-key:
+        uri: https://api.us5.datadoghq.com
+        step: 5s
+        enabled: true
+
+
+#logging:
+#  pattern:
+#    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger - %msg trace=%X{dd.trace_id} span=%X{dd.span_id} reqId=%X{request_id}%n"
+#  level:
+#    root: INFO

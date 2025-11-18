@@ -1,0 +1,25 @@
+<configuration>
+
+    <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <timestamp/>
+                <version/>
+                <loggerName/>
+                <threadName/>
+                <message/>
+                <logLevel/>
+                <logLevelValue/>
+                <stackTrace/>
+                <mdc/>       <!-- AQUI vem trace_id e span_id do Datadog -->
+                <context/>
+                <stackTraceElementClassName/>
+            </providers>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="JSON"/>
+    </root>
+
+</configuration>
